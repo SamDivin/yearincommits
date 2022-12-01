@@ -1,0 +1,8 @@
+{
+  "name": "yearincommits",
+  "version": "1.0.0",
+  "description": "Polyglot ISO C17 LOC Scanner + Python 3.13 Git Retrospective & Rate-Limit Cache + PostgreSQL 2022 Capstone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:native": "make -C native all",
