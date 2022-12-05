@@ -31,3 +31,14 @@ CREATE TABLE IF NOT EXISTS idempotency_ledger (
 );
 
 CREATE OR REPLACE FUNCTION forbid_lessons_ledger_mutation()
+RETURNS TRIGGER AS $$
+BEGIN
+  RAISE EXCEPTION 'Append-only retrospective ledger violation: recorded lessons cannot be updated or deleted; post a linked REVERSAL entry instead.'
+    USING ERRCODE = '55000';
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_immutable_lessons_ledger ON lessons_learned_ledger;
+CREATE TRIGGER trg_immutable_lessons_ledger
+  BEFORE UPDATE OR DELETE ON lessons_learned_ledger
+  FOR EACH ROW EXECUTE FUNCTION forbid_lessons_ledger_mutation();
