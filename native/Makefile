@@ -13,3 +13,9 @@ $(BIN_DIR)/repo_scanner: repo_scanner.c
 $(BIN_DIR)/test_repo_scanner: test_repo_scanner.c repo_scanner.c
 	mkdir -p $(BIN_DIR)
 	$(CC) $(CFLAGS) test_repo_scanner.c -o $(BIN_DIR)/test_repo_scanner
+
+test: all
+	$(BIN_DIR)/test_repo_scanner
+
+clean:
+	rm -f $(BIN_DIR)/repo_scanner $(BIN_DIR)/test_repo_scanner
