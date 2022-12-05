@@ -20,3 +20,14 @@ CREATE TABLE IF NOT EXISTS lessons_learned_ledger (
   habit_upgrade TEXT NOT NULL,
   reverses_lesson_id TEXT UNIQUE REFERENCES lessons_learned_ledger(lesson_id),
   recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS idempotency_ledger (
+  idempotency_key TEXT PRIMARY KEY,
+  request_hash TEXT NOT NULL,
+  status_code INTEGER NOT NULL,
+  response_json TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE OR REPLACE FUNCTION forbid_lessons_ledger_mutation()
