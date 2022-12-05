@@ -9,3 +9,14 @@ CREATE TABLE IF NOT EXISTS cached_repo_snapshots (
   fetched_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   snapshot_json TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS lessons_learned_ledger (
+  lesson_id TEXT PRIMARY KEY,
+  seq_no BIGSERIAL UNIQUE NOT NULL,
+  month_code TEXT NOT NULL CHECK (month_code ~ '^2022-(0[1-9]|1[0-2])$'),
+  repo_slug TEXT NOT NULL,
+  entry_kind TEXT NOT NULL CHECK (entry_kind IN ('REFLECTION', 'REVERSAL')),
+  key_takeaway TEXT NOT NULL,
+  habit_upgrade TEXT NOT NULL,
+  reverses_lesson_id TEXT UNIQUE REFERENCES lessons_learned_ledger(lesson_id),
+  recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
