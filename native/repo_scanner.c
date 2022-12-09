@@ -98,3 +98,53 @@ static int is_test_filename(const char *name) {
 static void count_file_metrics(const char *filepath, const char *filename, LangStats *st) {
     FILE *fp = fopen(filepath, "rb");
     if (!fp) return;
+
+    st->files += 1;
+    if (is_test_filename(filename)) {
+        st->test_files += 1;
+    }
+
+    int ch;
+    int line_has_nonspace = 0;
+    uint64_t bytes = 0;
+    uint64_t nonblank_lines = 0;
+
+    while ((ch = fgetc(fp)) != EOF) {
+        bytes++;
+        if (ch == '\n') {
+            if (line_has_nonspace) {
+                nonblank_lines++;
+                line_has_nonspace = 0;
+            }
+        } else if (!isspace((unsigned char)ch)) {
+            line_has_nonspace = 1;
+        }
+    }
+    if (line_has_nonspace) {
+        nonblank_lines++;
+    }
+
+    st->bytes += bytes;
+    st->code_lines += nonblank_lines;
+    fclose(fp);
+}
+
+static void walk_tree(const char *dir_path, LangStats stats[LANG_COUNT], int depth) {
+    if (depth > 10) return;
+    DIR *dir = opendir(dir_path);
+    if (!dir) return;
+
+    struct dirent *entry;
+    char child[2048];
+
+    while ((entry = readdir(dir)) != NULL) {
+        if (is_excluded_dir(entry->d_name)) continue;
+
+        int n = snprintf(child, sizeof(child), "%s/%s", dir_path, entry->d_name);
+        if (n <= 0 || (size_t)n >= sizeof(child)) continue;
+
+        struct stat sb;
+        if (lstat(child, &sb) != 0) continue;
+
+        if (S_ISDIR(sb.st_mode)) {
+            walk_tree(child, stats, depth + 1);
