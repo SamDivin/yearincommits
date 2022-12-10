@@ -19,3 +19,14 @@ int main(void) {
     fputs("const a = 1;\n\nconst b = 2;\n", f1);
     fclose(f1);
 
+    FILE *f2 = fopen(java_file, "wb");
+    assert(f2 != NULL);
+    fputs("public class Engine {\n  int x = 42;\n}\n", f2);
+    fclose(f2);
+
+    LangStats st[LANG_COUNT];
+    memset(st, 0, sizeof(st));
+    walk_tree(dir, st, 0);
+
+    assert(st[LANG_TYPESCRIPT].files == 1);
+    assert(st[LANG_TYPESCRIPT].code_lines == 2);
