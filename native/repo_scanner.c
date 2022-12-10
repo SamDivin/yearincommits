@@ -148,3 +148,54 @@ static void walk_tree(const char *dir_path, LangStats stats[LANG_COUNT], int dep
 
         if (S_ISDIR(sb.st_mode)) {
             walk_tree(child, stats, depth + 1);
+        } else if (S_ISREG(sb.st_mode)) {
+            LangKind kind;
+            if (classify_file(entry->d_name, &kind)) {
+                count_file_metrics(child, entry->d_name, &stats[kind]);
+            }
+        }
+    }
+
+    closedir(dir);
+}
+
+#ifdef STANDALONE_CLI
+int main(int argc, char **argv) {
+    if (argc < 2) {
+        fprintf(stderr, "Usage: %s <repositories_root_or_repo_dir>\n", argv[0]);
+        return 1;
+    }
+
+    LangStats stats[LANG_COUNT];
+    memset(stats, 0, sizeof(stats));
+    for (int a = 1; a < argc; ++a) {
+        walk_tree(argv[a], stats, 0);
+    }
+
+    uint64_t total_lines = 0;
+    uint64_t total_bytes = 0;
+    uint64_t total_test_files = 0;
+    for (int i = 0; i < LANG_COUNT; ++i) {
+        total_lines += stats[i].code_lines;
+        total_bytes += stats[i].bytes;
+        total_test_files += stats[i].test_files;
+    }
+
+    printf("{\"scanner\":\"ISO-C17-POSIX-AST-LOC\",\"totalCodeLines\":%llu,\"totalBytes\":%llu,\"totalTestFiles\":%llu,\"languages\":[",
+           (unsigned long long)total_lines,
+           (unsigned long long)total_bytes,
+           (unsigned long long)total_test_files);
+
+    for (int i = 0; i < LANG_COUNT; ++i) {
+        if (i > 0) printf(",");
+        printf("{\"language\":\"%s\",\"files\":%llu,\"codeLines\":%llu,\"bytes\":%llu,\"testFiles\":%llu}",
+               LANG_NAMES[i],
+               (unsigned long long)stats[i].files,
+               (unsigned long long)stats[i].code_lines,
+               (unsigned long long)stats[i].bytes,
+               (unsigned long long)stats[i].test_files);
+    }
+    printf("]}\n");
+    return 0;
+}
+#endif
