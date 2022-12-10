@@ -30,3 +30,14 @@ int main(void) {
 
     assert(st[LANG_TYPESCRIPT].files == 1);
     assert(st[LANG_TYPESCRIPT].code_lines == 2);
+    assert(st[LANG_TYPESCRIPT].test_files == 1);
+    assert(st[LANG_JAVA].files == 1);
+    assert(st[LANG_JAVA].code_lines == 3);
+
+    unlink(ts_file);
+    unlink(java_file);
+    rmdir(dir);
+
+    printf("[C17 RepoScanner] PASS: Polyglot LOC, byte count, and test-file classification verified.\n");
+    return 0;
+}
