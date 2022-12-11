@@ -31,3 +31,37 @@ export async function getRateLimitAwareSnapshot(
     forceRefresh?: boolean;
   } = {}
 ): Promise<{ snapshot: RetrospectiveSnapshot; rateLimit: RateLimitMeta }> {
+  const reposRoot = options.reposRoot ?? DEFAULT_REPOS_ROOT;
+  const remaining = options.simulatedRemaining ?? 48;
+  const limit = 60;
+  const resetEpoch = Math.floor(Date.now() / 1000) + 3600;
+
+  const cachedRes = await db.query<{
+    etag: string;
+    rate_limit_remaining: number;
+    rate_limit_limit: number;
+    rate_limit_reset_epoch: string | number;
+    snapshot_json: string;
+  }>(
+    `SELECT etag, rate_limit_remaining, rate_limit_limit, rate_limit_reset_epoch, snapshot_json
+       FROM cached_repo_snapshots
+      WHERE snapshot_key = 'year-2022'`
+  );
+
+  // If GitHub API rate-limit budget is near exhaustion (<= 5), serve cached snapshot without upstream scan
+  if (cachedRes.rows[0] && (remaining <= RATE_LIMIT_SAFETY_FLOOR || !options.forceRefresh)) {
+    if (remaining <= RATE_LIMIT_SAFETY_FLOOR) {
+      const row = cachedRes.rows[0];
+      return {
+        snapshot: JSON.parse(row.snapshot_json) as RetrospectiveSnapshot,
+        rateLimit: {
+          source: 'RATE_LIMIT_CACHE_FALLBACK',
+          remaining,
+          limit,
+          resetEpoch,
+          etag: row.etag,
+        },
+      };
+    }
+  }
+
