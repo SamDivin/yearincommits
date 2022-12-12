@@ -65,3 +65,37 @@ export async function getRateLimitAwareSnapshot(
     }
   }
 
+  ensureScannerCompiled();
+  const stdout = execFileSync('python3', [PY_ANALYZER], {
+    input: JSON.stringify({ reposRoot, scannerBin: SCANNER_BIN }),
+    encoding: 'utf8',
+    maxBuffer: 8 * 1024 * 1024,
+  });
+  const snapshot = JSON.parse(stdout) as RetrospectiveSnapshot;
+
+  await db.query(
+    `INSERT INTO cached_repo_snapshots
+       (snapshot_key, etag, rate_limit_remaining, rate_limit_limit, rate_limit_reset_epoch, snapshot_json)
+     VALUES ('year-2022', $1, $2, $3, $4, $5)
+     ON CONFLICT (snapshot_key) DO UPDATE
+       SET etag = EXCLUDED.etag,
+           rate_limit_remaining = EXCLUDED.rate_limit_remaining,
+           rate_limit_reset_epoch = EXCLUDED.rate_limit_reset_epoch,
+           snapshot_json = EXCLUDED.snapshot_json,
+           fetched_at = NOW()`,
+    [snapshot.etag, remaining, limit, resetEpoch, JSON.stringify(snapshot)]
+  );
+
+  return {
+    snapshot,
+    rateLimit: {
+      source: 'LIVE_SCAN_CACHED',
+      remaining,
+      limit,
+      resetEpoch,
+      etag: snapshot.etag,
+    },
+  };
+}
+
+export function renderPortfolioMarkdown(
