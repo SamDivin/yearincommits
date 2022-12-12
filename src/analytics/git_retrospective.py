@@ -85,3 +85,32 @@ def main() -> None:
 
     portfolio_c17 = (
         run_c17_scanner(scanner_bin, repos_root)
+        if repo_dirs
+        else {"totalCodeLines": 0, "totalBytes": 0, "totalTestFiles": 0, "languages": []}
+    )
+
+    canonical = json.dumps(
+        {
+            "repos": [m["repoSlug"] for m in monthly_milestones],
+            "totalCommits": total_commits,
+            "totalCodeLines": portfolio_c17["totalCodeLines"],
+        },
+        sort_keys=True,
+    )
+    etag = f'W/"yic-2022-{hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]}"'
+
+    result = {
+        "year": 2022,
+        "etag": etag,
+        "repositoriesShipped": len(monthly_milestones),
+        "totalCommits": total_commits,
+        "totalCodeLines": portfolio_c17["totalCodeLines"],
+        "totalTestFiles": portfolio_c17["totalTestFiles"],
+        "languages": [x for x in portfolio_c17["languages"] if x["codeLines"] > 0],
+        "milestones": monthly_milestones,
+    }
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()
