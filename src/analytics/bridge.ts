@@ -99,3 +99,37 @@ export async function getRateLimitAwareSnapshot(
 }
 
 export function renderPortfolioMarkdown(
+  snapshot: RetrospectiveSnapshot,
+  lessons: LessonRecord[]
+): string {
+  const lines: string[] = [];
+  lines.push(`# 2022 Engineering Retrospective Portfolio Summary`);
+  lines.push('');
+  lines.push(`- **Repositories Shipped**: ${snapshot.repositoriesShipped} / 12`);
+  lines.push(`- **Total Verified Commits**: ${snapshot.totalCommits}`);
+  lines.push(`- **Total Non-Blank Source Lines (ISO C17 Scan)**: ${snapshot.totalCodeLines.toLocaleString('en-US')}`);
+  lines.push(`- **Automated Security & Unit Test Suites**: ${snapshot.totalTestFiles}`);
+  lines.push(`- **Snapshot ETag**: \`${snapshot.etag}\``);
+  lines.push('');
+  lines.push(`## Polyglot Language Distribution`);
+  lines.push(`| Language | Source Files | Non-Blank LOC | Test Files |`);
+  lines.push(`|---|---:|---:|---:|`);
+  for (const lang of snapshot.languages) {
+    lines.push(`| ${lang.language} | ${lang.files} | ${lang.codeLines} | ${lang.testFiles} |`);
+  }
+  lines.push('');
+  lines.push(`## Monthly Repository Milestones`);
+  lines.push(`| Month | Repository | Commits | LOC | Verification Score | Active Languages |`);
+  lines.push(`|---|---|---:|---:|---:|---|`);
+  for (const m of snapshot.milestones) {
+    lines.push(
+      `| ${m.monthCode} | \`${m.repoSlug}\` | ${m.commitCount} | ${m.codeLines} | ${m.verificationScorePct}% | ${m.languages.join(', ')} |`
+    );
+  }
+  lines.push('');
+  lines.push(`## Key Engineering Lessons Learned`);
+  for (const l of lessons.filter((x) => x.entryKind === 'REFLECTION')) {
+    lines.push(`- **${l.monthCode} (\`${l.repoSlug}\`)**: ${l.keyTakeaway} → *Habit*: ${l.habitUpgrade}`);
+  }
+  return `${lines.join('\n')}\n`;
+}
