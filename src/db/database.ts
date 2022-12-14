@@ -22,3 +22,12 @@ export async function createRetrospectiveDb(): Promise<PGlite> {
        'Pair high-level TypeScript APIs with compiled C17/C++20/Java kernels for deterministic compute.', NULL),
       ('les-2022-10', '2022-10', '2022-10-rentledger-lite', 'REFLECTION',
        'Identical SHA-256 canonical digests across Tenant and Landlord statements prevent asymmetric ledger disputes.',
+       'Include cryptographic statement digests and raw PDF-1.4 export on multi-party ledgers.', NULL),
+      ('les-2022-12', '2022-12', '2022-12-yearincommits', 'REFLECTION',
+       'Unthrottled GitHub REST polling exhausts 60/hr unauthenticated quotas; ETag If-None-Match + snapshot caching keeps dashboards live.',
+       'Always persist ETag and X-RateLimit-Remaining metadata in PostgreSQL before calling external APIs.', NULL)
+    ON CONFLICT DO NOTHING;
+  `);
+
+  return db;
+}
