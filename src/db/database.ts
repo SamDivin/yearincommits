@@ -14,3 +14,11 @@ export async function createRetrospectiveDb(): Promise<PGlite> {
     INSERT INTO lessons_learned_ledger
       (lesson_id, month_code, repo_slug, entry_kind, key_takeaway, habit_upgrade, reverses_lesson_id)
     VALUES
+      ('les-2022-03', '2022-03', '2022-03-splitfair', 'REFLECTION',
+       'IEEE-754 floats silently lose minor units on 3-way splits; BigInt largest-remainder + PL/pgSQL triggers eliminate drift.',
+       'Enforce integer minor-unit schemas and DB immutability triggers on every financial table.', NULL),
+      ('les-2022-08', '2022-08', '2022-08-stocksnap', 'REFLECTION',
+       'Offloading hot-loop FIFO inventory valuation and EOQ math to compiled ISO C17 cut batch latency to sub-millisecond.',
+       'Pair high-level TypeScript APIs with compiled C17/C++20/Java kernels for deterministic compute.', NULL),
+      ('les-2022-10', '2022-10', '2022-10-rentledger-lite', 'REFLECTION',
+       'Identical SHA-256 canonical digests across Tenant and Landlord statements prevent asymmetric ledger disputes.',
