@@ -200,3 +200,71 @@ export function createYearInCommitsApp(db: PGlite, reposRoot?: string): Express 
       const lessonId = `les-${crypto.randomUUID().slice(0, 8)}`;
       await db.query(
         `INSERT INTO lessons_learned_ledger
+           (lesson_id, month_code, repo_slug, entry_kind, key_takeaway, habit_upgrade, reverses_lesson_id)
+         VALUES ($1, $2, $3, 'REFLECTION', $4, $5, NULL)`,
+        [
+          lessonId,
+          parsed.data.monthCode,
+          parsed.data.repoSlug,
+          parsed.data.keyTakeaway,
+          parsed.data.habitUpgrade,
+        ]
+      );
+      const lessons = await listEffectiveLessons(db);
+      return { status: 201, body: { lessonId, lessons } };
+    });
+  });
+
+  app.post('/api/lessons/:lessonId/reverse', async (req: Request, res: Response) => {
+    const targetId = String(req.params.lessonId ?? '');
+    const parsed = ReverseLessonSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'VALIDATION_FAILED', message: 'Invalid reversal reason.' });
+      return;
+    }
+
+    await withIdempotency(req, res, async () => {
+      const origRes = await db.query<{
+        month_code: string;
+        repo_slug: string;
+        entry_kind: string;
+      }>(`SELECT month_code, repo_slug, entry_kind FROM lessons_learned_ledger WHERE lesson_id = $1`, [
+        targetId,
+      ]);
+      const orig = origRes.rows[0];
+      if (!orig || orig.entry_kind !== 'REFLECTION') {
+        return { status: 400, body: { error: 'INVALID_TARGET' } };
+      }
+
+      const revId = `rev-${crypto.randomUUID().slice(0, 8)}`;
+      await db.query(
+        `INSERT INTO lessons_learned_ledger
+           (lesson_id, month_code, repo_slug, entry_kind, key_takeaway, habit_upgrade, reverses_lesson_id)
+         VALUES ($1, $2, $3, 'REVERSAL', $4, 'Superseded', $5)`,
+        [revId, orig.month_code, orig.repo_slug, parsed.data.reason, targetId]
+      );
+      const lessons = await listEffectiveLessons(db);
+      return { status: 201, body: { reversalId: revId, lessons } };
+    });
+  });
+
+  app.use(express.static(PUBLIC_DIR));
+
+  app.use((err: { type?: string }, _req: Request, res: Response, _next: NextFunction) => {
+    if (err?.type === 'entity.too.large') {
+      res.status(413).json({
+        error: 'PAYLOAD_TOO_LARGE',
+        message: 'Payload exceeds 16KB limit.',
+        correlationId: crypto.randomUUID(),
+      });
+      return;
+    }
+    res.status(500).json({
+      error: 'INTERNAL_ERROR',
+      message: 'Unexpected server error.',
+      correlationId: crypto.randomUUID(),
+    });
+  });
+
+  return app;
+}
