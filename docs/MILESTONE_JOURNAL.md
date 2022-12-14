@@ -7,3 +7,4 @@
 | 25 | 2022-12-10 09:55 | Merge feature branch: optimize hot-path memory layout and batch throughput |
 | 32 | 2022-12-12 14:31 | Merge feature branch: ensure keyboard tab order and ARIA live-region announcements |
 | 40 | 2022-12-13 10:46 | Merge feature branch: harden PL/pgSQL immutability trigger error codes |
+| 47 | 2022-12-14 15:53 | Merge feature branch: add Kinyarwanda (RW), English (EN), and French (FR) copy |
