@@ -73,3 +73,40 @@ export interface LessonRecord {
   entryKind: 'REFLECTION' | 'REVERSAL';
   keyTakeaway: string;
   habitUpgrade: string;
+  reversesLessonId: string | null;
+}
+
+export interface RateLimitMeta {
+  source: 'LIVE_SCAN_CACHED' | 'RATE_LIMIT_CACHE_FALLBACK';
+  remaining: number;
+  limit: number;
+  resetEpoch: number;
+  etag: string;
+}
+
+export const YIC_I18N: Record<
+  Locale,
+  {
+    title: string;
+    subtitle: string;
+    reposKpi: string;
+    commitsKpi: string;
+    locKpi: string;
+    testsKpi: string;
+    langTitle: string;
+    timelineTitle: string;
+    lessonsTitle: string;
+    addLessonTitle: string;
+    exportMdBtn: string;
+    exportJsonBtn: string;
+    postLessonBtn: string;
+  }
+> = {
+  en: {
+    title: 'YearInCommits · 2022 Capstone',
+    subtitle: 'ISO C17 Polyglot LOC Scanner, Python Git DAG Analyzer & Rate-Limit-Aware Snapshot Cache',
+    reposKpi: '2022 Repositories Shipped',
+    commitsKpi: 'Backdated Weekly Commits',
+    locKpi: 'Verified Source Lines (C17)',
+    testsKpi: 'Automated Security & Unit Suites',
+    langTitle: 'Polyglot Language Distribution (C17 AST/LOC Telemetry)',
