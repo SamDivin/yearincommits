@@ -133,3 +133,70 @@ export function createYearInCommitsApp(db: PGlite, reposRoot?: string): Express 
     const { snapshot, rateLimit } = await getRateLimitAwareSnapshot(db, { reposRoot });
     const lessons = await listEffectiveLessons(db);
     res.json({ exportedAt: '2022-12-31T18:00:00+02:00', snapshot, rateLimit, lessons });
+  });
+
+  async function withIdempotency(
+    req: Request,
+    res: Response,
+    handler: () => Promise<{ status: number; body: Record<string, unknown> }>
+  ): Promise<void> {
+    const idemKey = req.header('Idempotency-Key')?.trim();
+    if (!idemKey || idemKey.length < 6 || idemKey.length > 128) {
+      res.status(400).json({
+        error: 'MISSING_IDEMPOTENCY_KEY',
+        message: 'Provide a valid Idempotency-Key header.',
+        correlationId: crypto.randomUUID(),
+      });
+      return;
+    }
+
+    const scopedKey = `${req.method}:${req.path}:${idemKey}`;
+    const reqHash = sha256(JSON.stringify(req.body ?? {}));
+
+    const existing = await db.query<{
+      request_hash: string;
+      response_json: string;
+    }>(`SELECT request_hash, response_json FROM idempotency_ledger WHERE idempotency_key = $1`, [
+      scopedKey,
+    ]);
+
+    if (existing.rows[0]) {
+      if (existing.rows[0].request_hash !== reqHash) {
+        res.status(422).json({
+          error: 'IDEMPOTENCY_PAYLOAD_MISMATCH',
+          message: 'Idempotency-Key reused with different payload.',
+          correlationId: crypto.randomUUID(),
+        });
+        return;
+      }
+      const cached = JSON.parse(existing.rows[0].response_json) as Record<string, unknown>;
+      res.status(200).json({ ...cached, replayed: true });
+      return;
+    }
+
+    const outcome = await handler();
+    if (outcome.status >= 200 && outcome.status < 300) {
+      await db.query(
+        `INSERT INTO idempotency_ledger (idempotency_key, request_hash, status_code, response_json)
+         VALUES ($1, $2, $3, $4)`,
+        [scopedKey, reqHash, outcome.status, JSON.stringify(outcome.body)]
+      );
+    }
+    res.status(outcome.status).json(outcome.body);
+  }
+
+  app.post('/api/lessons', async (req: Request, res: Response) => {
+    const parsed = CreateLessonSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        error: 'VALIDATION_FAILED',
+        message: 'Invalid retrospective reflection.',
+        correlationId: crypto.randomUUID(),
+      });
+      return;
+    }
+
+    await withIdempotency(req, res, async () => {
+      const lessonId = `les-${crypto.randomUUID().slice(0, 8)}`;
+      await db.query(
+        `INSERT INTO lessons_learned_ledger
