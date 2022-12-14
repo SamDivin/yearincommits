@@ -35,3 +35,41 @@ export interface LanguageStat {
   language: string;
   files: number;
   codeLines: number;
+  bytes: number;
+  testFiles: number;
+}
+
+export interface MonthlyMilestone {
+  monthCode: string;
+  repoSlug: string;
+  commitCount: number;
+  codeLines: number;
+  testFiles: number;
+  verificationScorePct: number;
+  languages: string[];
+  latestCommit: {
+    sha: string;
+    authorDate: string;
+    subject: string;
+  } | null;
+}
+
+export interface RetrospectiveSnapshot {
+  year: number;
+  etag: string;
+  repositoriesShipped: number;
+  totalCommits: number;
+  totalCodeLines: number;
+  totalTestFiles: number;
+  languages: LanguageStat[];
+  milestones: MonthlyMilestone[];
+}
+
+export interface LessonRecord {
+  lessonId: string;
+  seqNo: number;
+  monthCode: string;
+  repoSlug: string;
+  entryKind: 'REFLECTION' | 'REVERSAL';
+  keyTakeaway: string;
+  habitUpgrade: string;
