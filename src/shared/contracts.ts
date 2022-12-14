@@ -1,0 +1,37 @@
+import { z } from 'zod';
+
+export const LOCALES = ['en', 'rw', 'fr'] as const;
+export type Locale = (typeof LOCALES)[number];
+
+const SAFE_TEXT = /^[^\u0000-\u001F\u007F<>]+$/;
+
+export function hasDangerousKeys(input: unknown, depth = 0): boolean {
+  if (depth > 10) return true;
+  if (input === null || typeof input !== 'object') return false;
+  if (Array.isArray(input)) return input.some((x) => hasDangerousKeys(x, depth + 1));
+  for (const key of Object.getOwnPropertyNames(input)) {
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') return true;
+    if (hasDangerousKeys((input as Record<string, unknown>)[key], depth + 1)) return true;
+  }
+  return false;
+}
+
+export const CreateLessonSchema = z
+  .object({
+    monthCode: z.string().regex(/^2022-(0[1-9]|1[0-2])$/),
+    repoSlug: z.string().trim().min(3).max(80).regex(SAFE_TEXT),
+    keyTakeaway: z.string().trim().min(5).max(240).regex(SAFE_TEXT),
+    habitUpgrade: z.string().trim().min(5).max(240).regex(SAFE_TEXT),
+  })
+  .strict();
+
+export const ReverseLessonSchema = z
+  .object({
+    reason: z.string().trim().min(3).max(140).regex(SAFE_TEXT),
+  })
+  .strict();
+
+export interface LanguageStat {
+  language: string;
+  files: number;
+  codeLines: number;
