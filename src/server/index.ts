@@ -8,3 +8,7 @@ async function main(): Promise<void> {
   const app = createYearInCommitsApp(db);
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`[YearInCommits] Listening on http://0.0.0.0:${PORT}`);
+  });
+}
+
+void main();
