@@ -1,0 +1,49 @@
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --subtle: #f1f5f9;
+  --obsidian: #090d16;
+  --emerald: #059669;
+  --emerald-bg: #d1fae5;
+  --indigo: #4338ca;
+  --indigo-bg: #e0e7ff;
+  --border: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #475569;
+  --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Inter", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+}
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.yic-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--obsidian);
+  color: #fff;
+  border-bottom: 1px solid #1e293b;
+}
+.yic-topbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.yic-brand { display: flex; align-items: center; gap: 0.7rem; }
+.yic-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #10b981, #3b82f6);
