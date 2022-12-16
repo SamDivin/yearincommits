@@ -47,3 +47,152 @@ body {
   height: 38px;
   border-radius: 8px;
   background: linear-gradient(135deg, #10b981, #3b82f6);
+  color: #090d16;
+  font-family: var(--mono);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.yic-seg { display: inline-flex; background: #1e293b; padding: 3px; border-radius: 8px; }
+.yic-seg button {
+  min-height: 28px;
+  padding: 0.15rem 0.55rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.yic-seg button.active { background: #10b981; color: #090d16; }
+
+.yic-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.yic-rate-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.yic-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.yic-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+.yic-kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.05rem;
+}
+.yic-kpi-lbl { font-size: 0.73rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+.yic-kpi-val { margin-top: 0.25rem; font-family: var(--mono); font-size: 1.45rem; font-weight: 900; }
+
+.yic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+.yic-card h2 { margin: 0 0 0.8rem; font-size: 1.02rem; font-weight: 800; }
+
+/* Language Distribution Bar */
+.yic-lang-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--subtle);
+  margin-bottom: 0.85rem;
+}
+.yic-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.6rem;
+}
+.yic-lang-item {
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+/* 12-Month Milestone Cards */
+.yic-month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.75rem;
+}
+.yic-month-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  background: var(--subtle);
+}
+.yic-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 5px;
+  background: var(--indigo-bg);
+  color: var(--indigo);
+  margin: 0.2rem 0.25rem 0 0;
+}
+
+.yic-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 1024px) { .yic-split { grid-template-columns: 7fr 5fr; } }
+
+.yic-form { display: flex; flex-direction: column; gap: 0.65rem; }
+.yic-form input, .yic-form select, .yic-form textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.86rem;
+}
+.yic-btn-primary, .yic-btn-outline {
+  min-height: 38px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.yic-btn-primary { background: var(--emerald); color: #fff; border: none; }
+.yic-btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
