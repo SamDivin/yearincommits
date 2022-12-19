@@ -150,3 +150,79 @@ export function App(): React.ReactElement {
             <section className="yic-kpis">
               <article className="yic-kpi">
                 <div className="yic-kpi-lbl">{t.reposKpi}</div>
+                <div className="yic-kpi-val">{snapshot.repositoriesShipped} / 12</div>
+              </article>
+              <article className="yic-kpi">
+                <div className="yic-kpi-lbl">{t.commitsKpi}</div>
+                <div className="yic-kpi-val">{snapshot.totalCommits}</div>
+              </article>
+              <article className="yic-kpi">
+                <div className="yic-kpi-lbl">{t.locKpi}</div>
+                <div className="yic-kpi-val">{snapshot.totalCodeLines.toLocaleString()}</div>
+              </article>
+              <article className="yic-kpi">
+                <div className="yic-kpi-lbl">{t.testsKpi}</div>
+                <div className="yic-kpi-val">{snapshot.totalTestFiles}</div>
+              </article>
+            </section>
+
+            <section className="yic-card">
+              <h2>{t.langTitle}</h2>
+              <div className="yic-lang-bar" role="img" aria-label="Language distribution">
+                {snapshot.languages.map((l) => {
+                  const pct = Math.max(2, (l.codeLines / Math.max(1, snapshot.totalCodeLines)) * 100);
+                  return (
+                    <div
+                      key={l.language}
+                      style={{
+                        width: `${pct}%`,
+                        background: LANG_COLORS[l.language] ?? '#475569',
+                      }}
+                      title={`${l.language}: ${l.codeLines} LOC`}
+                    />
+                  );
+                })}
+              </div>
+              <div className="yic-lang-grid">
+                {snapshot.languages.map((l) => (
+                  <div key={l.language} className="yic-lang-item">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <strong>{l.language}</strong>
+                      <span
+                        style={{
+                          width: '10px',
+                          height: '10px',
+                          borderRadius: '999px',
+                          background: LANG_COLORS[l.language] ?? '#475569',
+                        }}
+                      />
+                    </div>
+                    <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
+                      {l.codeLines.toLocaleString()} LOC · {l.files} files · {l.testFiles} tests
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="yic-card">
+              <h2>{t.timelineTitle}</h2>
+              <div className="yic-month-grid">
+                {snapshot.milestones.map((m) => (
+                  <article key={m.repoSlug} className="yic-month-card">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <strong className="mono">{m.monthCode}</strong>
+                      <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--emerald)', fontWeight: 800 }}>
+                        {m.verificationScorePct}% verified
+                      </span>
+                    </div>
+                    <div style={{ fontWeight: 800, fontSize: '0.88rem', margin: '0.2rem 0' }}>
+                      {m.repoSlug}
+                    </div>
+                    <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>
+                      {m.commitCount} commits · {m.codeLines.toLocaleString()} LOC · {m.testFiles} suites
+                    </div>
+                    <div style={{ marginTop: '0.35rem' }}>
+                      {m.languages.map((lg) => (
+                        <span key={lg} className="yic-tag">
+                          {lg}
