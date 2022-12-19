@@ -226,3 +226,79 @@ export function App(): React.ReactElement {
                       {m.languages.map((lg) => (
                         <span key={lg} className="yic-tag">
                           {lg}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <div className="yic-split">
+              <section className="yic-card">
+                <h2>{t.lessonsTitle}</h2>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                  {activeLessons.map((l) => (
+                    <article
+                      key={l.lessonId}
+                      style={{
+                        padding: '0.8rem',
+                        borderRadius: '8px',
+                        background: 'var(--subtle)',
+                        border: '1px solid var(--border)',
+                        fontSize: '0.83rem',
+                      }}
+                    >
+                      <div>
+                        <strong className="mono">{l.monthCode}</strong> · <code>{l.repoSlug}</code>
+                      </div>
+                      <p style={{ margin: '0.3rem 0' }}>{l.keyTakeaway}</p>
+                      <small style={{ color: 'var(--emerald)', fontWeight: 700 }}>
+                        Habit Upgrade → {l.habitUpgrade}
+                      </small>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <aside className="yic-card">
+                <h2>{t.addLessonTitle}</h2>
+                <form className="yic-form" onSubmit={handlePostLesson}>
+                  <input
+                    type="text"
+                    value={monthCode}
+                    onChange={(e) => setMonthCode(e.target.value)}
+                    placeholder="2022-11"
+                  />
+                  <input
+                    type="text"
+                    value={repoSlug}
+                    onChange={(e) => setRepoSlug(e.target.value)}
+                    placeholder="2022-11-recipevault"
+                  />
+                  <textarea
+                    rows={2}
+                    required
+                    placeholder="Key architectural takeaway..."
+                    value={takeaway}
+                    onChange={(e) => setTakeaway(e.target.value)}
+                  />
+                  <textarea
+                    rows={2}
+                    required
+                    placeholder="Concrete engineering habit upgrade..."
+                    value={habit}
+                    onChange={(e) => setHabit(e.target.value)}
+                  />
+                  <button type="submit" className="yic-btn-primary" disabled={busy}>
+                    {t.postLessonBtn}
+                  </button>
+                </form>
+              </aside>
+            </div>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
