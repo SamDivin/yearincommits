@@ -74,3 +74,79 @@ export function App(): React.ReactElement {
         const data = (await res.json()) as { lessons: LessonRecord[] };
         setLessons(data.lessons);
         setTakeaway('');
+        setHabit('');
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const reversedIds = new Set(
+    lessons.filter((l) => l.reversesLessonId !== null).map((l) => l.reversesLessonId as string)
+  );
+  const activeLessons = lessons.filter(
+    (l) => l.entryKind === 'REFLECTION' && !reversedIds.has(l.lessonId)
+  );
+
+  return (
+    <div>
+      <header className="yic-topbar">
+        <div className="yic-topbar-inner">
+          <div className="yic-brand">
+            <div className="yic-mark">22</div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.04rem' }}>{t.title}</div>
+              <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>{t.subtitle}</div>
+            </div>
+          </div>
+
+          <div className="yic-seg" role="group" aria-label="Language">
+            {LOCALES.map((loc) => (
+              <button
+                key={loc}
+                type="button"
+                className={locale === loc ? 'active' : ''}
+                onClick={() => setLocale(loc)}
+              >
+                {loc.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <main className="yic-container">
+        {rateLimit && snapshot && (
+          <section className="yic-rate-bar">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+              <span className="yic-pill">
+                ● {rateLimit.source} · Quota {rateLimit.remaining}/{rateLimit.limit}
+              </span>
+              <code className="mono" style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
+                ETag: {rateLimit.etag}
+              </code>
+              <button
+                type="button"
+                className="yic-btn-outline"
+                onClick={() => void loadDashboard(true)}
+              >
+                Test Low-Quota Cache Fallback
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <a className="yic-btn-outline" href="./api/export/summary.md">
+                ⬇ {t.exportMdBtn}
+              </a>
+              <a className="yic-btn-outline" href="./api/export/summary.json" target="_blank" rel="noreferrer">
+                {t.exportJsonBtn}
+              </a>
+            </div>
+          </section>
+        )}
+
+        {snapshot && (
+          <>
+            <section className="yic-kpis">
+              <article className="yic-kpi">
+                <div className="yic-kpi-lbl">{t.reposKpi}</div>
