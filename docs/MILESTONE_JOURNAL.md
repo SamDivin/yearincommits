@@ -12,3 +12,4 @@
 | 60 | 2022-12-15 21:02 | Merge feature branch: tighten integer overflow and edge-case guards |
 | 67 | 2022-12-16 19:58 | Merge feature branch: refine 360px mobile grid, focus rings, and contrast ratios |
 | 75 | 2022-12-19 20:18 | Merge feature branch: implement append-only ledger DDL and index constraints |
+| 81 | 2022-12-21 21:04 | Merge feature branch: enforce SHA-256 request hash replay & 422 mismatch check |
