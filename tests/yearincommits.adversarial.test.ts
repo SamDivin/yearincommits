@@ -53,3 +53,30 @@ describe('YearInCommits — C17 LOC Scanner, ETag Rate-Limit Cache, PL/pgSQL Imm
       .post('/api/lessons')
       .set('Idempotency-Key', 'yic-dec-idem-01')
       .send(payload);
+    expect(r1.status).toBe(201);
+
+    const r2 = await request(app)
+      .post('/api/lessons')
+      .set('Idempotency-Key', 'yic-dec-idem-01')
+      .send(payload);
+    expect(r2.status).toBe(200);
+    expect(r2.body.replayed).toBe(true);
+
+    const mismatch = await request(app)
+      .post('/api/lessons')
+      .set('Idempotency-Key', 'yic-dec-idem-01')
+      .send({ ...payload, monthCode: '2022-10' });
+    expect(mismatch.status).toBe(422);
+
+    await expect(
+      db.query(`DELETE FROM lessons_learned_ledger WHERE lesson_id = 'les-2022-03'`)
+    ).rejects.toThrow(/Append-only retrospective ledger violation/i);
+  });
+
+  it('rejects prototype pollution, unsafe HTML chars, and >16KB payloads', async () => {
+    const db = await createRetrospectiveDb();
+    const app = createYearInCommitsApp(db);
+
+    const proto = await request(app)
+      .post('/api/lessons')
+      .set('Idempotency-Key', 'yic-proto-01')
