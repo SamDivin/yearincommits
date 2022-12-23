@@ -25,3 +25,31 @@ describe('YearInCommits — C17 LOC Scanner, ETag Rate-Limit Cache, PL/pgSQL Imm
 
     // Rate-limit-aware fallback when quota remaining <= 5
     const fallback = await request(app)
+      .get('/api/retrospective')
+      .set('x-simulated-ratelimit-remaining', '2');
+    expect(fallback.status).toBe(200);
+    expect(fallback.body.rateLimit.source).toBe('RATE_LIMIT_CACHE_FALLBACK');
+
+    // Clean Markdown portfolio summary export
+    const mdExport = await request(app).get('/api/export/summary.md');
+    expect(mdExport.status).toBe(200);
+    expect(mdExport.headers['content-type']).toContain('text/markdown');
+    expect(mdExport.text).toContain('# 2022 Engineering Retrospective Portfolio Summary');
+    expect(mdExport.text).toContain('2022-12-yearincommits');
+  });
+
+  it('enforces Idempotency-Key replay (200), payload mismatch (422), and PL/pgSQL append-only lessons trigger', async () => {
+    const db = await createRetrospectiveDb();
+    const app = createYearInCommitsApp(db);
+
+    const payload = {
+      monthCode: '2022-11',
+      repoSlug: '2022-11-recipevault',
+      keyTakeaway: 'Exact p/q rational arithmetic with std::gcd avoids repeating-decimal kitchen errors.',
+      habitUpgrade: 'Represent culinary and physical ratios as exact integer rationals.',
+    };
+
+    const r1 = await request(app)
+      .post('/api/lessons')
+      .set('Idempotency-Key', 'yic-dec-idem-01')
+      .send(payload);
