@@ -80,3 +80,31 @@ describe('YearInCommits — C17 LOC Scanner, ETag Rate-Limit Cache, PL/pgSQL Imm
     const proto = await request(app)
       .post('/api/lessons')
       .set('Idempotency-Key', 'yic-proto-01')
+      .set('Content-Type', 'application/json')
+      .send('{"__proto__":{"polluted":true},"monthCode":"2022-12"}');
+    expect(proto.status).toBe(400);
+    expect(proto.body.error).toBe('PROTOTYPE_POLLUTION_BLOCKED');
+
+    const xss = await request(app)
+      .post('/api/lessons')
+      .set('Idempotency-Key', 'yic-xss-01')
+      .send({
+        monthCode: '2022-12',
+        repoSlug: '2022-12-yearincommits',
+        keyTakeaway: '<img src=x onerror=alert(1)>',
+        habitUpgrade: 'Valid habit text',
+      });
+    expect(xss.status).toBe(400);
+
+    const huge = await request(app)
+      .post('/api/lessons')
+      .set('Idempotency-Key', 'yic-huge-01')
+      .send({
+        monthCode: '2022-12',
+        repoSlug: '2022-12-yearincommits',
+        keyTakeaway: 'A'.repeat(20_000),
+        habitUpgrade: 'Valid habit text',
+      });
+    expect(huge.status).toBe(413);
+  });
+});
