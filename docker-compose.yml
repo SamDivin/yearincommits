@@ -1,0 +1,7 @@
+services:
+  yearincommits:
+    build: .
+    ports:
+      - "4012:4012"
+    environment:
+      - PORT=4012
