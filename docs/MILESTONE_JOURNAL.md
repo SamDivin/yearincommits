@@ -15,3 +15,5 @@
 | 81 | 2022-12-21 21:04 | Merge feature branch: enforce SHA-256 request hash replay & 422 mismatch check |
 | 89 | 2022-12-23 15:31 | Merge feature branch: record architecture trade-offs and failure-mode mitigations |
 | 95 | 2022-12-24 21:51 | Merge feature branch: implement deterministic core domain calculation pass |
+| 102 | 2022-12-27 10:42 | feat(ui): build responsive component hierarchy and status badges |
+| 103 | 2022-12-27 10:54 | Merge feature branch: refine 360px mobile grid, focus rings, and contrast ratios |
