@@ -17,3 +17,4 @@
 | 95 | 2022-12-24 21:51 | Merge feature branch: implement deterministic core domain calculation pass |
 | 102 | 2022-12-27 10:42 | feat(ui): build responsive component hierarchy and status badges |
 | 103 | 2022-12-27 10:54 | Merge feature branch: refine 360px mobile grid, focus rings, and contrast ratios |
+| 104 | 2022-12-27 10:59 | fix(a11y): ensure keyboard tab order and ARIA live-region announcements |
