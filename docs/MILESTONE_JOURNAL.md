@@ -19,3 +19,9 @@
 | 103 | 2022-12-27 10:54 | Merge feature branch: refine 360px mobile grid, focus rings, and contrast ratios |
 | 104 | 2022-12-27 10:59 | fix(a11y): ensure keyboard tab order and ARIA live-region announcements |
 | 105 | 2022-12-27 11:00 | test(unit): add deterministic boundary and invariant unit assertions |
+| 106 | 2022-12-27 11:10 | test(security): attack prototype pollution, XSS vectors, and replay abuse |
+| 107 | 2022-12-27 11:45 | docs(adr): record architecture trade-offs and failure-mode mitigations |
+| 108 | 2022-12-27 13:49 | docs(threat-model): document trust boundaries and payload caps |
+| 109 | 2022-12-27 13:54 | chore(scaffold): initialize module layout and strict compiler flags |
+| 110 | 2022-12-27 14:27 | feat(schema): define strict Zod validation rules and boundary constraints |
+| 111 | 2022-12-27 14:46 | Merge feature branch: implement append-only ledger DDL and index constraints |
