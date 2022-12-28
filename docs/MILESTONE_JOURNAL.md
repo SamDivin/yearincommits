@@ -40,3 +40,4 @@
 | 124 | 2022-12-28 09:03 | Merge feature branch: attack prototype pollution, XSS vectors, and replay abuse |
 | 125 | 2022-12-28 09:31 | docs(adr): record architecture trade-offs and failure-mode mitigations |
 | 126 | 2022-12-28 09:46 | docs(threat-model): document trust boundaries and payload caps |
+| 127 | 2022-12-28 09:57 | chore(scaffold): initialize module layout and strict compiler flags |
