@@ -40,3 +40,8 @@
 | 124 | 2022-12-28 09:03 | Merge feature branch: attack prototype pollution, XSS vectors, and replay abuse |
 | 125 | 2022-12-28 09:31 | docs(adr): record architecture trade-offs and failure-mode mitigations |
 | 126 | 2022-12-28 09:46 | docs(threat-model): document trust boundaries and payload caps |
+| 127 | 2022-12-28 09:57 | chore(scaffold): initialize module layout and strict compiler flags |
+| 128 | 2022-12-28 10:17 | feat(schema): define strict Zod validation rules and boundary constraints |
+| 129 | 2022-12-28 10:20 | feat(db): implement append-only ledger DDL and index constraints |
+| 130 | 2022-12-28 10:29 | feat(triggers): harden PL/pgSQL immutability trigger error codes |
+| 131 | 2022-12-28 10:47 | Merge feature branch: implement deterministic core domain calculation pass |
