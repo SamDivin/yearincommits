@@ -61,3 +61,7 @@
 | 145 | 2022-12-28 20:37 | Merge feature branch: initialize module layout and strict compiler flags |
 | 146 | 2022-12-28 20:41 | feat(schema): define strict Zod validation rules and boundary constraints |
 | 147 | 2022-12-28 20:57 | feat(db): implement append-only ledger DDL and index constraints |
+| 148 | 2022-12-28 21:04 | feat(triggers): harden PL/pgSQL immutability trigger error codes |
+| 149 | 2022-12-28 21:24 | feat(engine): implement deterministic core domain calculation pass |
+| 150 | 2022-12-28 21:29 | refactor(engine): tighten integer overflow and edge-case guards |
+| 151 | 2022-12-28 21:51 | Merge feature branch: optimize hot-path memory layout and batch throughput |
