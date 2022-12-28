@@ -57,3 +57,4 @@
 | 141 | 2022-12-28 15:48 | test(unit): add deterministic boundary and invariant unit assertions |
 | 142 | 2022-12-28 16:01 | test(security): attack prototype pollution, XSS vectors, and replay abuse |
 | 143 | 2022-12-28 19:57 | docs(adr): record architecture trade-offs and failure-mode mitigations |
+| 144 | 2022-12-28 20:17 | docs(threat-model): document trust boundaries and payload caps |
