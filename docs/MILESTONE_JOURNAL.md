@@ -68,3 +68,4 @@
 | 152 | 2022-12-30 13:43 | feat(api): wire Express route handlers with correlation IDs |
 | 153 | 2022-12-30 14:23 | feat(idempotency): enforce SHA-256 request hash replay & 422 mismatch check |
 | 154 | 2022-12-30 14:31 | fix(validation): strip unknown payload fields and cap JSON body at 16KB |
+| 155 | 2022-12-30 14:40 | feat(i18n): add Kinyarwanda (RW), English (EN), and French (FR) copy |
