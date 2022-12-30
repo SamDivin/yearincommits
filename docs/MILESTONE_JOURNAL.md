@@ -66,3 +66,4 @@
 | 150 | 2022-12-28 21:29 | refactor(engine): tighten integer overflow and edge-case guards |
 | 151 | 2022-12-28 21:51 | Merge feature branch: optimize hot-path memory layout and batch throughput |
 | 152 | 2022-12-30 13:43 | feat(api): wire Express route handlers with correlation IDs |
+| 153 | 2022-12-30 14:23 | feat(idempotency): enforce SHA-256 request hash replay & 422 mismatch check |
